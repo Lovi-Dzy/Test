@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Spring Web 简单示例</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+<canvas id="bg-canvas"></canvas>
+<script th:src="@{/js/particles.js}"></script>
+    <div class="container">
+        <h1 th:text="${message}">Welcome</h1>
+        <p>这是一个最小的 Spring Boot + Thymeleaf 示例页面。</p>
+        <div class="form-actions">
+            <a class="button-ghost" href="/contact">表单页</a>
+        </div>
+    </div>
+</body>
+</html>

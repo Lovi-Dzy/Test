@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>提交结果</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+<canvas id="bg-canvas"></canvas>
+<script th:src="@{/js/particles.js}"></script>
+<div class="container">
+    <h1>提交成功</h1>
+    <p><strong>姓名：</strong><span th:text="${name}"></span></p>
+    <p><strong>邮箱：</strong><span th:text="${email}"></span></p>
+    <div class="message-block">
+        <strong>消息：</strong>
+        <pre th:text="${message}" style="white-space:pre-wrap; margin:8px 0 0 0; padding:12px; background:rgba(255,255,255,0.02); border-radius:8px; border:1px solid rgba(255,255,255,0.02);"></pre>
+    </div>
+    <div th:if="${savedId != null}">
+        <p><strong>已保存记录ID：</strong><span th:text="${savedId}"></span></p>
+        <p><strong>保存时间：</strong><span th:text="${savedAt}"></span></p>
+    </div>
+    <a href="/contact">返回表单</a>
+</div>
+</body>
+</html>

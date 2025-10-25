@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>联系表单</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+<canvas id="bg-canvas"></canvas>
+<script th:src="@{/js/particles.js}"></script>
+<div class="container fade-in">
+    <div class="hero">
+        <h1 class="neon">联系表单</h1>
+        <p class="subtitle">把你的想法通过一条光发送到未来 — 我会尽快回复</p>
+    </div>
+
+    <form th:action="@{/contact}" th:object="${contactForm}" method="post" class="form-card">
+        <div class="form-grid">
+            <div class="form-row">
+                <div class="input-wrap">
+                    <input type="text" id="name" th:field="*{name}" autocomplete="name" required />
+                    <label for="name">姓名</label>
+                    <span class="focus-ring"></span>
+                    <div th:if="${errors != null and errors.containsKey('name')}" class="error" th:text="${errors['name']}"></div>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="input-wrap">
+                    <input type="email" id="email" th:field="*{email}" autocomplete="email" required />
+                    <label for="email">邮箱</label>
+                    <span class="focus-ring"></span>
+                    <div th:if="${errors != null and errors.containsKey('email')}" class="error" th:text="${errors['email']}"></div>
+                </div>
+            </div>
+
+            <div class="form-row full">
+                <div class="input-wrap">
+                    <textarea id="message" th:field="*{message}" rows="6"></textarea>
+                    <label for="message">消息</label>
+                    <span class="focus-ring"></span>
+                    <div th:if="${errors != null and errors.containsKey('message')}" class="error" th:text="${errors['message']}"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn-neon">发送</button>
+            <a class="button-ghost" href="/">返回首页</a>
+        </div>
+    </form>
+
+
+</div>
+</body>
+</html>

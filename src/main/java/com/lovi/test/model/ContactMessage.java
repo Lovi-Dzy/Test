@@ -1,0 +1,69 @@
+package com.lovi.test.model;
+
+import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.mapping.Document;
+
+import java.time.Instant;
+
+@Document(collection = "contact_messages")
+public class ContactMessage {
+
+    @Id
+    private String id;
+    private String name;
+    private String email;
+    private String message;
+    private Instant createdAt;
+
+    public ContactMessage() {
+    }
+
+    public ContactMessage(String name, String email, String message, Instant createdAt) {
+        this.name = name;
+        this.email = email;
+        this.message = message;
+        this.createdAt = createdAt;
+    }
+
+    // getters and setters
+    public String getId() {
+        return id;
+    }
+
+    public void setId(String id) {
+        this.id = id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public String getMessage() {
+        return message;
+    }
+
+    public void setMessage(String message) {
+        this.message = message;
+    }
+
+    public Instant getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setCreatedAt(Instant createdAt) {
+        this.createdAt = createdAt;
+    }
+}
+
